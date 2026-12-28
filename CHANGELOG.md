@@ -22,6 +22,16 @@ Maintaining this file:
   the same range as the CocoaPods spec, instead of exactly 5.1.0. Apps that
   depend on another DeviceKit 5.x version can now add the SDK.
 
+### Removed
+
+- The CocoaPods spec no longer depends on `Reachability`. The SDK reads the
+  network type with Apple's Network framework; the Reachability code only
+  compiled with Swift older than 5.9, which can't build this SDK. Apps that
+  added `pod 'Reachability', :modular_headers => true` for MiddlewareRum
+  (React Native and Flutter apps on static libraries) can remove that line.
+  An app that imports Reachability itself must now list the pod in its own
+  Podfile.
+
 ## [2.3.2] - 2026-11-04
 
 ### Security

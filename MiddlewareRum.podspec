@@ -141,5 +141,4 @@ Pod::Spec.new do |spec|
   spec.dependency "PLCrashReporter", "~> 1.11"
   spec.dependency "DeviceKit", "~> 5.4"
   spec.dependency "SWCompression", "~> 4.8"
-  spec.dependency "Reachability", "~> 3.7"
 end

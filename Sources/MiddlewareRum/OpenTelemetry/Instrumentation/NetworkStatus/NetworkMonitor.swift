@@ -6,10 +6,8 @@
 #if !os(watchOS)
 
 import Foundation
-
-
-#if swift(>=5.9)
 import Network
+
 public class NetworkMonitor : NetworkMonitorProtocol {
     let monitor = NWPathMonitor()
     var connection : Connection = .unavailable
@@ -75,34 +73,4 @@ public class NetworkMonitor : NetworkMonitorProtocol {
         return foundInterface
     }
 }
-
-
-
-#else
-import Reachability
-
-public class NetworkMonitor: NetworkMonitorProtocol {
-    var reachability: Reachability
-
-    public init() throws {
-        reachability = try Reachability()
-        try reachability.startNotifier()
-    }
-
-    deinit {
-        reachability.stopNotifier()
-    }
-
-    public func getConnection() -> Connection {
-        switch reachability.connection {
-        case .wifi:
-            return .wifi
-        case .cellular:
-            return .cellular
-        case .unavailable, .none:
-            return .unavailable
-        }
-    }
-}
-#endif
 #endif
