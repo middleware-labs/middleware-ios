@@ -16,6 +16,12 @@ Maintaining this file:
 
 ## [Unreleased]
 
+### Changed
+
+- Swift Package Manager installs now accept DeviceKit 5.4 or any later 5.x,
+  the same range as the CocoaPods spec, instead of exactly 5.1.0. Apps that
+  depend on another DeviceKit 5.x version can now add the SDK.
+
 ## [2.3.2] - 2026-11-04
 
 ### Security
