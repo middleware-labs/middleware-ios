@@ -16,6 +16,8 @@ Maintaining this file:
 
 ## [Unreleased]
 
+## [2.3.3] - 2026-12-28
+
 ### Changed
 
 - Swift Package Manager installs now accept DeviceKit 5.4 or any later 5.x,
